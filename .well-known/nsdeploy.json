@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "trustdesk",
+        "trust_desk"
+      ],
+      "front_man": "trust_desk",
+      "network": "trustdesk",
+      "url": "trustdesk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
