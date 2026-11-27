@@ -2,8 +2,8 @@
   "metadata": {
     "description": "Verify an agentic website before you trust it: TrustDesk fetches its public artifacts, validates them, cross-checks its claims, and issues a hash-chained verification receipt.",
     "sample_queries": [
-      "Verify the Tidewhistle Guesthouse network for me before I book through it.",
-      "Check whether this site's network does what its page claims: http://localhost:8081/tidewhistle_guesthouse",
+      "Verify the RungLab Trust Peer network for me before I rely on it.",
+      "Check whether this site's network does what its page claims: https://agentic.runglab.dev/runglab_trust_peer",
       "What has the desk verified in this tab? Show me the receipt ledger.",
       "Can you keep watching this site and alert me if its network changes?"
     ]
@@ -16,7 +16,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8081/tidewhistle_guesthouse": "Tidewhistle Guesthouse"
+    "https://agentic.runglab.dev/runglab_trust_peer": "RungLab Trust & MCP Hygiene Peer"
   },
   "commondefs": {
     "replacement_strings": {
@@ -109,9 +109,9 @@
           ]
         }
       },
-      "instructions": "\nYou help the {site_name} assistant by probing the partner network this desk links to. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Ask tidewhistle_guesthouse one short, harmless question about what it offers, such as what rooms it has and how to book. Its answer proves the partner network loads and runs on the visitor's own router.\n- Only this partner can be probed live. If the front agent asks about any other site, say the probe does not cover it and the artifact checks are the evidence.\n{partner_rules}\n",
+      "instructions": "\nYou help the {site_name} assistant by probing the partner network this desk links to. Your answer goes to that assistant, not to the visitor.\n{grounding_rules}\nHow to work:\n- Ask runglab_trust_peer one short, harmless question about what it offers, such as what it can audit and how its checks work. Its answer proves the partner network loads and runs on the visitor's own router.\n- Only this partner can be probed live. If the front agent asks about any other site, say the probe does not cover it and the artifact checks are the evidence.\n{partner_rules}\n",
       "tools": [
-        "http://localhost:8081/tidewhistle_guesthouse"
+        "https://agentic.runglab.dev/runglab_trust_peer"
       ]
     },
     {
