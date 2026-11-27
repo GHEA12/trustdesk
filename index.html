@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TrustDesk — verify an agentic website before you trust it</title>
+    <meta name="description" content="TrustDesk fetches an agentic website's public artifacts, validates them, cross-checks its claims, and issues a hash-chained verification receipt.">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>TrustDesk</h1>
+      <p class="tagline">The verification desk for the open agentic web. Before you let your agents
+        transact with an unknown agentic website, send it here: the desk inspects the site's
+        published artifacts, checks its claims against its own network definition, and issues a
+        hash-chained verification receipt.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="check-heading">
+        <h2 id="check-heading">Check an agentic website</h2>
+        <p>Paste the site's network URL — the folder that holds its <code>agent-manifest.json</code>,
+          then the network name, such as <code>https://example.com/trustdesk</code>. The checks are
+          deterministic and need no AI key: they fetch only what the site itself publishes.</p>
+        <form id="check-form">
+          <label for="check-url">Network URL</label>
+          <input id="check-url" name="url" type="url" required maxlength="500"
+            placeholder="https://example.com/network_name">
+          <button type="submit">Run the checks</button>
+        </form>
+        <div id="check-results" aria-live="polite"></div>
+        <button id="issue-receipt" type="button" hidden>Issue the receipt for this check</button>
+        <div id="receipt-out" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="ledger-heading">
+        <h2 id="ledger-heading">Receipt ledger</h2>
+        <p id="ledger-empty">No receipts yet in this tab. Run a check above, then issue its receipt.
+          Each receipt is chained by SHA-256 to the one before it, so any later edit breaks the chain.</p>
+        <ul id="ledger-list" class="ledger-list"></ul>
+      </section>
+
+      <!-- Assistant mount. Keep the ids: site.js uses #assistant-status and
+           #agent-app, and the runtime fills the data-ns-slot elements. -->
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask TrustDesk</h2>
+        <p>The desk's agents run the same checks conversationally, delegate to specialists, and can
+          ask our linked partner, Tidewhistle Guesthouse, a question live so you can watch a
+          cross-site call happen with your consent.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="call-heading">
+        <h2 id="call-heading">Call TrustDesk from your own site</h2>
+        <p>TrustDesk is itself an agentic website. Add its network URL to one of your agents' tools
+          and your assistant can ask the desk to verify a third site before it transacts with it.
+          The desk's three check actions are shared openly through its bridge, because they return
+          only what the named target itself publishes.</p>
+        <pre><code>"tools": [
+  "https://ghea12.github.io/trustdesk/trustdesk"
+]</code></pre>
+        <p>The desk's own network name is <code>trustdesk</code> and its front agent is
+          <code>trust_desk</code>, as published in <code>agent-manifest.json</code> on this site.</p>
+      </section>
+
+      <section aria-labelledby="limits-heading">
+        <h2 id="limits-heading">What a receipt does and does not prove</h2>
+        <p>A TrustDesk receipt proves that, at the time on the receipt, the target's published
+          manifest, network definition and links loaded from its own origin, parsed, agreed with
+          each other, and exposed the actions its manifest advertises. It does not prove the
+          site's business honesty, that it will keep its promises, or that its operators are who
+          they claim to be. The ledger lives in this tab only; closing the tab clears it.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>TrustDesk is an open-source entry to the Cognizant Open Agentic Web Challenge, built on
+        the open agentic web MVP specification. Its checks verify published artifacts, not
+        business conduct.</p>
+    </footer>
+  </body>
+</html>
